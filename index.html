@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowMatch - Hair Color App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>GlowMatch</h1>
+            <p>Find your perfect hair color based on your skin tone</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Upload Your Photo</h3>
+                    <p>Drag and drop or click to upload</p>
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                </div>
+            </section>
+
+            <!-- Image Display and Analysis -->
+            <section class="analysis-section" id="analysisSection" style="display: none;">
+                <div class="image-container">
+                    <h2>Original Photo</h2>
+                    <canvas id="originalCanvas"></canvas>
+                </div>
+
+                <!-- Skin Tone Analysis -->
+                <div class="skin-analysis">
+                    <h3>Your Skin Tone</h3>
+                    <div class="skin-tone-display" id="skinToneDisplay">
+                        <div class="skin-sample" id="skinSample"></div>
+                        <p id="skinToneLabel">Analyzing...</p>
+                    </div>
+                </div>
+
+                <!-- Hair Color Preview -->
+                <div class="preview-section">
+                    <h2>Hair Color Filters</h2>
+                    <div class="filter-controls">
+                        <label for="filterSlider">Adjust Intensity:</label>
+                        <input type="range" id="filterSlider" min="0" max="100" value="100">
+                        <span id="intensityValue">100%</span>
+                    </div>
+                    <canvas id="previewCanvas"></canvas>
+                </div>
+
+                <!-- Color Palette -->
+                <div class="palette-section">
+                    <h2>Recommended Hair Colors</h2>
+                    <div class="palette-grid" id="paletteGrid"></div>
+                </div>
+
+                <!-- Hair Color Suggestions -->
+                <div class="suggestions-section">
+                    <h2>Color Suggestions by Category</h2>
+                    <div class="suggestions-grid" id="suggestionsGrid"></div>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="filter-buttons">
+                    <button class="filter-btn" data-filter="warm">Warm Tones</button>
+                    <button class="filter-btn" data-filter="cool">Cool Tones</button>
+                    <button class="filter-btn" data-filter="neutral">Neutral Tones</button>
+                    <button class="filter-btn" data-filter="vibrant">Vibrant</button>
+                    <button class="filter-btn" data-filter="pastel">Pastel</button>
+                    <button class="filter-btn" data-filter="dark">Dark Shades</button>
+                </div>
+
+                <!-- Preview with Selected Color -->
+                <div class="color-preview-section">
+                    <h3>Apply Selected Color</h3>
+                    <div class="color-input-group">
+                        <label for="colorPicker">Choose a color:</label>
+                        <input type="color" id="colorPicker" value="#8B4513">
+                    </div>
+                    <canvas id="colorFilterCanvas"></canvas>
+                </div>
+
+                <!-- Download and Reset -->
+                <div class="action-buttons">
+                    <button id="downloadBtn" class="btn btn-primary">Download Result</button>
+                    <button id="resetBtn" class="btn btn-secondary">Upload New Photo</button>
+                </div>
+            </section>
+
+            <!-- Info Section -->
+            <section class="info-section">
+                <h2>How GlowMatch Works</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>📸 Upload Photo</h3>
+                        <p>Start by uploading a clear photo of your face or showing your natural skin tone</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🎨 Skin Tone Analysis</h3>
+                        <p>Our algorithm analyzes your skin tone to determine your undertone (warm, cool, or neutral)</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>💫 Color Matching</h3>
+                        <p>Get personalized hair color recommendations that complement your skin tone perfectly</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🌈 Try Before You Buy</h3>
+                        <p>Preview different hair colors on your photo before committing to a change</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 GlowMatch - Your Personal Hair Color Assistant</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
